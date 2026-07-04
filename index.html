@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Craft Coffee — ყველაზე გემრიელი ვაფლი თბილისში</title>
+  <meta name="description" content="Craft Coffee კრაფტკოფე — Turkish Coffee, ვაფლი ნაყინით, 4.8★. კოტე აფხაზის ქ. 10, ძველი თბილისი. ღიაა 22:00-მდე." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Georgian:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:   #e8dcc8;
+      --kraft:  #c9b48e;
+      --paper:  #f4edd8;
+      --paper2: #ede4cc;
+      --ink:    #1a1208;
+      --ink2:   #2e2010;
+      --brown:  #5c3d1e;
+      --rust:   #b84a1a;
+      --rust-lt:#d96030;
+      --rust-dim:rgba(184,74,26,0.1);
+      --green:  #2d5a27;
+      --green-lt:#4a8a42;
+      --border: rgba(92,61,30,0.15);
+      --white:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans Georgian', 'Syne', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    #cur {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid var(--rust); transform: translate(-50%,-50%);
+      mix-blend-mode: multiply;
+      transition: transform 0.2s, background 0.2s, width 0.3s, height 0.3s;
+    }
+    #cur.hover { width: 70px; height: 70px; background: rgba(184,74,26,0.08); }
+    #cur-dot {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--rust); transform: translate(-50%,-50%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 56px;
+      transition: all 0.4s ease;
+    }
+    nav.s {
+      background: rgba(244,237,216,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 56px;
+      box-shadow: 0 4px 32px rgba(26,18,8,0.06);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--ink); text-decoration: none;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--rust); display: flex; align-items: center;
+      justify-content: center; font-size: 1rem;
+    }
+    .logo span { color: var(--rust); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--brown);
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rust); }
+    .nav-pill {
+      padding: 9px 20px; border-radius: 100px;
+      background: var(--ink); color: var(--paper);
+      font-size: 0.72rem; font-weight: 700; text-decoration: none;
+      letter-spacing: 0.08em; transition: all 0.3s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-pill:hover { background: var(--rust); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 56px 80px;
+      position: relative; overflow: hidden;
+      background: var(--paper);
+    }
+
+    /* Floating paper shapes */
+    .shape {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; mix-blend-mode: multiply;
+    }
+    .shape-1 {
+      width: 500px; height: 500px; background: var(--kraft);
+      opacity: 0.25; top: -100px; right: -100px;
+      animation: shapeFloat 12s ease-in-out infinite;
+    }
+    .shape-2 {
+      width: 300px; height: 300px; background: var(--rust);
+      opacity: 0.08; bottom: 10%; left: -60px;
+      animation: shapeFloat 9s ease-in-out infinite reverse;
+    }
+    .shape-3 {
+      width: 180px; height: 180px; background: var(--green);
+      opacity: 0.07; top: 30%; right: 20%;
+      animation: shapeFloat 15s ease-in-out infinite 3s;
+    }
+    @keyframes shapeFloat {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      33%      { transform: translate(20px,-30px) rotate(5deg); }
+      66%      { transform: translate(-15px,20px) rotate(-3deg); }
+    }
+
+    /* Steam line */
+    .steam-line {
+      position: absolute; right: 15%; top: 20%;
+      display: flex; gap: 16px; pointer-events: none;
+    }
+    .s-line {
+      width: 2px; border-radius: 100px;
+      background: linear-gradient(to top, rgba(184,74,26,0.4), transparent);
+      animation: sLineRise 3s ease-in infinite;
+    }
+    .s-line:nth-child(1) { height: 50px; animation-delay: 0s; }
+    .s-line:nth-child(2) { height: 70px; animation-delay: 1s; }
+    .s-line:nth-child(3) { height: 40px; animation-delay: 2s; }
+    @keyframes sLineRise {
+      0%   { opacity:0; transform:translateY(0) scaleX(1); }
+      40%  { opacity:1; }
+      100% { opacity:0; transform:translateY(-60px) scaleX(4); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--rust); color: var(--white);
+      font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 6px;
+      margin-bottom: 28px;
+      animation: slideIn 0.8s ease both;
+    }
+    .hero-chip-star { font-size: 0.85rem; }
+
+    .hero-h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.04em; color: var(--ink);
+      margin-bottom: 16px;
+      animation: slideIn 0.8s 0.1s ease both;
+    }
+    .hero-h1 .outline {
+      -webkit-text-stroke: 2px var(--ink);
+      color: transparent;
+    }
+    .hero-h1 .rust { color: var(--rust); }
+
+    .hero-sub-line {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic; color: var(--brown);
+      margin-bottom: 40px; line-height: 1.5;
+      animation: slideIn 0.8s 0.2s ease both;
+    }
+    .hero-meta {
+      display: flex; gap: 24px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 40px;
+      animation: slideIn 0.8s 0.3s ease both;
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--brown); font-weight: 500;
+    }
+    .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--kraft); }
+    .meta-open { color: var(--green); font-weight: 700; }
+    .hero-btns {
+      display: flex; gap: 12px;
+      animation: slideIn 0.8s 0.4s ease both;
+    }
+    .btn-ink {
+      padding: 15px 32px; border-radius: 8px;
+      background: var(--ink); color: var(--paper);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.82rem;
+      text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .btn-ink::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--rust);
+      transform: translateX(-100%); transition: transform 0.4s ease;
+    }
+    .btn-ink:hover::before { transform: translateX(0); }
+    .btn-ink span { position: relative; z-index: 1; }
+    .btn-ink:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(26,18,8,0.2); }
+    .btn-border {
+      padding: 15px 32px; border-radius: 8px;
+      border: 2px solid var(--ink); color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.82rem;
+      text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .btn-border:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+
+    /* Big rating float */
+    .hero-rating-float {
+      position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+      background: var(--white); border-radius: 20px;
+      padding: 28px 32px; text-align: center;
+      box-shadow: 0 20px 60px rgba(26,18,8,0.1), 0 4px 16px rgba(26,18,8,0.06);
+      border: 1px solid var(--border);
+      animation: slideIn 0.9s 0.5s ease both;
+    }
+    .float-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem; font-weight: 800; color: var(--rust);
+      line-height: 1;
+    }
+    .float-stars { color: var(--rust); font-size: 1.1rem; letter-spacing: 3px; margin: 8px 0 4px; }
+    .float-count { font-size: 0.72rem; color: var(--brown); letter-spacing: 0.06em; }
+    .float-label {
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 0.65rem; font-weight: 700; color: var(--rust);
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+
+    @keyframes slideIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── TICKER STRIP ── */
+    .ticker { overflow: hidden; background: var(--ink); padding: 13px 0; }
+    .ticker-inner { display: flex; animation: tick 20s linear infinite; white-space: nowrap; }
+    .tick-item {
+      color: rgba(244,237,216,0.7); font-family: 'Syne', sans-serif;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0 24px; display: flex; align-items: center; gap: 24px;
+    }
+    .tick-item::after { content: '✦'; color: var(--rust); font-size: 0.4rem; }
+    @keyframes tick { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+    /* ── REVEAL ── */
+    .rv  { opacity:0; transform:translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .rvl { opacity:0; transform:translateX(-36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .rvr { opacity:0; transform:translateX(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .rvs { opacity:0; transform:scale(0.96); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .rv.on,.rvl.on,.rvr.on,.rvs.on { opacity:1; transform:none; }
+    .d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}
+    .d4{transition-delay:.24s}.d5{transition-delay:.30s}.d6{transition-delay:.36s}
+    .d7{transition-delay:.42s}.d8{transition-delay:.48s}
+
+    /* ── LAYOUT ── */
+    .sec { padding: 100px 56px; }
+    .ct  { max-width: 1160px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rust); margin-bottom: 16px;
+    }
+    .eyebrow::before { content:''; width:20px; height:2px; background:var(--rust); display:block; }
+    .h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 800;
+      line-height: 1; letter-spacing: -0.04em;
+      color: var(--ink); margin-bottom: 16px;
+    }
+    .h2 em { font-family:'Instrument Serif',serif; font-style:italic; color:var(--rust); font-weight:400; letter-spacing: -0.01em; }
+    .sub { font-size: 0.92rem; color: var(--brown); max-width: 440px; line-height: 1.8; }
+
+    /* ── ABOUT SPLIT ── */
+    #about { background: var(--paper2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-img-stack { position: relative; }
+    .about-img-main {
+      border-radius: 16px; overflow: hidden; aspect-ratio: 4/5;
+    }
+    .about-img-main img { width:100%; height:100%; object-fit:cover; transition:transform 0.7s; }
+    .about-img-main:hover img { transform: scale(1.04); }
+    .about-img-float {
+      position: absolute; bottom: -24px; right: -24px;
+      width: 180px; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(26,18,8,0.15);
+      border: 4px solid var(--paper);
+      animation: floatBob 6s ease-in-out infinite;
+    }
+    .about-img-float img { width:100%; height:120px; object-fit:cover; display:block; }
+    @keyframes floatBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+    .about-quote {
+      position: absolute; top: -16px; left: -16px;
+      background: var(--rust); color: var(--white);
+      border-radius: 12px; padding: 16px 18px; max-width: 200px;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic; font-size: 0.85rem; line-height: 1.5;
+      box-shadow: 0 12px 32px rgba(184,74,26,0.3);
+      animation: floatBob 7s ease-in-out infinite 2s;
+    }
+    .about-quote cite { display:block; font-style:normal; font-size:0.65rem; opacity:0.7; margin-top:6px; font-family:'Syne',sans-serif; letter-spacing:0.06em; }
+
+    .about-text .sub { max-width: 500px; margin-bottom: 36px; }
+    .fact-list { display:flex; flex-direction:column; gap:0; }
+    .fact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 18px 0; border-bottom: 1px solid var(--border);
+      transition: padding-left 0.3s;
+    }
+    .fact-item:hover { padding-left: 6px; }
+    .fact-item:last-child { border-bottom: none; }
+    .fact-num {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem; font-weight: 800;
+      color: var(--rust); letter-spacing: 0.1em; margin-top: 2px; min-width: 28px;
+    }
+    .fact-body strong { display:block; font-weight:700; color:var(--ink); font-size:0.88rem; margin-bottom:3px; }
+    .fact-body span { font-size:0.78rem; color:var(--brown); line-height:1.6; }
+
+    /* ── SPECIALS ── */
+    #specials { background: var(--paper); }
+    .specials-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; flex-wrap:wrap; gap:24px; }
+    .price-tag-float {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--green); color: var(--white);
+      padding: 10px 20px; border-radius: 100px;
+      font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .specials-grid { display: grid; grid-template-columns: repeat(3,1fr) 1.4fr; gap: 16px; }
+    .spec-card {
+      border-radius: 16px; overflow: hidden;
+      position: relative; aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .spec-card img { width:100%; height:100%; object-fit:cover; transition: transform 0.6s ease; }
+    .spec-card:hover img { transform: scale(1.06); }
+    .spec-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,0.85) 0%, transparent 50%);
+    }
+    .spec-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px 20px;
+    }
+    .spec-card-tag {
+      display: inline-block; font-family: 'Syne', sans-serif;
+      font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--rust); background: rgba(184,74,26,0.2);
+      border: 1px solid rgba(184,74,26,0.3); border-radius: 4px;
+      padding: 3px 8px; margin-bottom: 8px;
+    }
+    .spec-card-name {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+      color: var(--white); letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .spec-card-desc { font-size: 0.72rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+    .spec-card-price {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--rust); color: var(--white);
+      font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 800;
+      padding: 6px 12px; border-radius: 8px;
+      transform: rotate(3deg);
+    }
+    .spec-card-big { grid-column: 4; grid-row: 1; aspect-ratio: auto; }
+    .spec-card-big .spec-card-name { font-size: 1.3rem; }
+
+    /* ── MENU LIST ── */
+    #menu { background: var(--paper2); }
+    .menu-header-row { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; flex-wrap:wrap; gap:20px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mi {
+      display: flex; align-items: center; gap: 18px;
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .mi::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--rust); transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .mi:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,18,8,0.08); }
+    .mi:hover::before { transform: scaleY(1); }
+    .mi-ico { font-size: 1.8rem; flex-shrink: 0; }
+    .mi-body { flex: 1; }
+    .mi-name {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      color: var(--ink); font-size: 0.92rem; letter-spacing: -0.01em; margin-bottom: 4px;
+    }
+    .mi-sub { font-size: 0.75rem; color: var(--brown); line-height: 1.5; }
+    .mi-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .mi-price {
+      font-family: 'Syne', sans-serif; font-weight: 800; color: var(--rust); font-size: 1rem;
+    }
+    .mi-badge {
+      font-size: 0.55rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--rust); background: var(--rust-dim);
+      border: 1px solid rgba(184,74,26,0.2); border-radius: 4px; padding: 3px 8px;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--paper); }
+    .rev-top { display:grid; grid-template-columns:auto 1fr; gap:56px; align-items:start; margin-bottom:56px; }
+    .rev-score-block {
+      background: var(--ink); color: var(--paper);
+      border-radius: 20px; padding: 36px 40px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .rev-score-block::before {
+      content: '★';
+      position: absolute; top: -20px; right: -10px;
+      font-size: 9rem; color: rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+    .rev-big {
+      font-family: 'Syne', sans-serif;
+      font-size: 5.5rem; font-weight: 800; color: var(--rust);
+      line-height: 1; display: block;
+    }
+    .rev-stars { color: var(--rust); font-size: 1.2rem; letter-spacing: 4px; margin: 8px 0 6px; }
+    .rev-total { font-size: 0.72rem; color: rgba(244,237,216,0.4); letter-spacing: 0.1em; }
+    .rev-bar-row { display:flex; flex-direction:column; gap:8px; margin-top:24px; }
+    .rev-bar-item { display:flex; align-items:center; gap: 10px; }
+    .rev-bar-label { font-size: 0.7rem; color: rgba(244,237,216,0.4); width: 14px; text-align:right; flex-shrink:0; }
+    .rev-bar-track { flex:1; height: 4px; background: rgba(255,255,255,0.08); border-radius:100px; overflow:hidden; }
+    .rev-bar-fill { height:100%; background:var(--rust); border-radius:100px; transition: width 1.5s ease; width: 0; }
+
+    .rev-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .rc {
+      background: var(--paper2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .rc:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(26,18,8,0.08); }
+    .rc-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; gap:10px; }
+    .rc-av {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+      color: var(--white); flex-shrink: 0;
+    }
+    .rc-av-1 { background: linear-gradient(135deg, #b84a1a, #d96030); }
+    .rc-av-2 { background: linear-gradient(135deg, #2d5a27, #4a8a42); }
+    .rc-av-3 { background: linear-gradient(135deg, #5b4a8a, #7a68b0); }
+    .rc-av-4 { background: linear-gradient(135deg, #8a5b2d, #b07a42); }
+    .rc-stars { color: var(--rust); font-size: 0.75rem; letter-spacing: 2px; }
+    .rc-name { font-weight: 700; font-size: 0.82rem; color: var(--ink); }
+    .rc-meta { font-size: 0.68rem; color: var(--brown); margin-top: 1px; }
+    .rc-text {
+      font-size: 0.83rem; color: var(--brown); line-height: 1.7;
+      font-style: italic; margin-bottom: 12px;
+    }
+    .rc-chip {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--rust); background: var(--rust-dim);
+      border: 1px solid rgba(184,74,26,0.15); border-radius: 4px; padding: 3px 9px;
+    }
+
+    /* ── VISIT ── */
+    #visit { background: var(--paper2); }
+    .visit-outer {
+      display: grid; grid-template-columns: 1fr 1.3fr;
+      gap: 48px; align-items: start;
+    }
+    .info-card {
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+    }
+    .info-card-head {
+      background: var(--rust); padding: 28px 28px 24px;
+    }
+    .info-card-head-title {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+      color: var(--white); letter-spacing: -0.02em;
+    }
+    .info-card-head-sub { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+    .info-card-body { padding: 0; }
+    .ic-row {
+      display: flex; gap: 16px; align-items: center;
+      padding: 18px 24px; border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .ic-row:hover { background: var(--paper2); }
+    .ic-row:last-child { border-bottom: none; }
+    .ic-ico {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--rust-dim); display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .ic-lbl { font-size: 0.65rem; color: var(--brown); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+    .ic-val { font-size: 0.88rem; color: var(--ink); font-weight: 600; }
+    .ic-val a { color: var(--rust); text-decoration: none; }
+    .ic-open { color: var(--green); font-weight: 700; font-size: 0.82rem; }
+    .service-tags { display:flex; gap:8px; flex-wrap:wrap; padding: 20px 24px; border-top: 1px solid var(--border); }
+    .s-tag {
+      padding: 7px 14px; border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem; font-weight: 700; color: var(--brown);
+      transition: all 0.2s;
+    }
+    .s-tag:hover { border-color: var(--rust); color: var(--rust); }
+
+    .map-card {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(26,18,8,0.07);
+    }
+    .map-card iframe { display:block; width:100%; height:400px; border:none; }
+    .map-card-foot {
+      padding: 16px 20px; background: var(--paper); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .map-foot-name { font-family:'Syne',sans-serif; font-weight:800; font-size:0.88rem; color:var(--ink); }
+    .map-foot-link {
+      font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700;
+      color:var(--rust); text-decoration:none; letter-spacing:0.06em;
+      transition: color 0.2s;
+    }
+    .map-foot-link:hover { color: var(--brown); }
+
+    /* ── CTA FULL ── */
+    #cta {
+      background: var(--ink); padding: 80px 56px;
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: 'CRAFT';
+      position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+      font-family: 'Syne', sans-serif; font-size: 18rem; font-weight: 800;
+      color: rgba(255,255,255,0.02); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .cta-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 40px; position: relative; z-index: 2;
+    }
+    .cta-left .h2 { color: var(--paper); margin-bottom: 8px; font-size: clamp(2rem,4vw,3rem); }
+    .cta-left p { color: rgba(244,237,216,0.45); font-size: 0.95rem; max-width: 420px; line-height: 1.7; }
+    .cta-right { display:flex; flex-direction:column; gap:12px; }
+    .cta-right .btn-ink { background: var(--rust); }
+    .cta-right .btn-ink::before { background: var(--paper); }
+    .cta-right .btn-ink:hover span { color: var(--ink); }
+    .cta-right .btn-border { border-color: rgba(244,237,216,0.3); color: var(--paper); }
+    .cta-right .btn-border:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 56px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .f-logo {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+      color: rgba(244,237,216,0.7); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .f-logo span { color: var(--rust); }
+    .f-copy { font-size: 0.7rem; color: rgba(244,237,216,0.2); }
+    .f-copy a { color: rgba(184,74,26,0.6); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .specials-grid { grid-template-columns: repeat(2,1fr); }
+      .spec-card-big { grid-column: auto; aspect-ratio: 3/4; }
+      .rev-cards { grid-template-columns: 1fr 1fr; }
+      .visit-outer { grid-template-columns: 1fr; }
+      .sec { padding: 80px 32px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      nav.s { padding: 12px 20px; }
+      .nav-links { display: none; }
+      #hero { padding: 120px 24px 80px; }
+      .hero-rating-float { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-float { display: none; }
+      .specials-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .rev-top { grid-template-columns: 1fr; }
+      .rev-cards { grid-template-columns: 1fr; }
+      .cta-inner { flex-direction: column; }
+      footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+      .sec { padding: 70px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-dot"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-icon">☕</div>
+    Craft<span>Coffee</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#specials">სპეციალობა</a></li>
+    <li><a href="#menu">მენიუ</a></li>
+    <li><a href="#reviews">შეფასებები</a></li>
+    <li><a href="#visit">ვიზიტი</a></li>
+  </ul>
+  <a href="#visit" class="nav-pill">📍 კოტე აფხაზი 10</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="steam-line">
+    <div class="s-line"></div>
+    <div class="s-line"></div>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-chip">
+      <span class="hero-chip-star">★</span>
+      4.8 &nbsp;·&nbsp; 189 შეფასება &nbsp;·&nbsp; #1 ვაფლი თბილისში
+    </div>
+    <h1 class="hero-h1">
+      <span class="outline">CRAFT</span><br />
+      <span class="rust">COFFEE</span>
+    </h1>
+    <p class="hero-sub-line">ძველი თბილისი, ქუჩის ყავა,<br />ვაფლი ნაყინით — 1 ლარიდან</p>
+    <div class="hero-meta">
+      <div class="meta-item"><div class="meta-dot" style="background:var(--green)"></div><span class="meta-open">ახლა ღიაა</span></div>
+      <div class="meta-item"><div class="meta-dot"></div>22:00-მდე</div>
+      <div class="meta-item"><div class="meta-dot"></div>კოტე აფხაზის ქ. 10</div>
+      <div class="meta-item"><div class="meta-dot"></div>1–10 ₾</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-ink"><span>მენიუ</span></a>
+      <a href="#specials" class="btn-border">სპეციალობა</a>
+    </div>
+  </div>
+
+  <div class="hero-rating-float">
+    <div class="float-num">4.8</div>
+    <div class="float-stars">★★★★★</div>
+    <div class="float-count">189 Google შეფასება</div>
+    <div class="float-label">🏆 ყველაზე მაღალი რეიტინგი</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item">კრაფტ ყავა</div>
+    <div class="tick-item">Turkish Coffee on Sand</div>
+    <div class="tick-item">ვაფლი ნაყინით</div>
+    <div class="tick-item">4.8 ★</div>
+    <div class="tick-item">189 შეფასება</div>
+    <div class="tick-item">ძველი თბილისი</div>
+    <div class="tick-item">1 ₾-დან</div>
+    <div class="tick-item">takeaway</div>
+    <div class="tick-item">კრაფტ ყავა</div>
+    <div class="tick-item">Turkish Coffee on Sand</div>
+    <div class="tick-item">ვაფლი ნაყინით</div>
+    <div class="tick-item">4.8 ★</div>
+    <div class="tick-item">189 შეფასება</div>
+    <div class="tick-item">ძველი თბილისი</div>
+    <div class="tick-item">1 ₾-დან</div>
+    <div class="tick-item">takeaway</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="ct">
+    <div class="about-grid">
+      <div class="about-img-stack rvl">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85" alt="Craft Coffee Turkish style" loading="lazy" />
+        </div>
+        <div class="about-img-float">
+          <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&q=80" alt="Waffle" loading="lazy" />
+        </div>
+        <div class="about-quote">
+          "Great place to watch the world go by while sipping strong coffee..."
+          <cite>— Soghomon, Local Guide</cite>
+        </div>
+      </div>
+      <div class="rvr">
+        <span class="eyebrow">ჩვენ შესახებ</span>
+        <h2 class="h2">პატარა კაფე,<br /><em>დიდი სიყვარული</em></h2>
+        <p class="sub">
+          ძველი თბილისის ქუჩაზე, სადაც ტურისტები და ადგილობრივები ერთ ადგილას ხვდებიან — ეს არის Craft Coffee. პატარა, სინამდვილეში. მაგრამ ყველაზე გულწრფელი.
+        </p>
+        <div class="fact-list">
+          <div class="fact-item rv d1">
+            <div class="fact-num">01</div>
+            <div class="fact-body">
+              <strong>ყურძნის ქვიშაზე ყავა</strong>
+              <span>Turkish Coffee on Sand — ჩვენი ყველაზე მოთხოვნადი. ყავა, რომელიც ქვიშაზე მზადდება ტრადიციული თურქული მეთოდით.</span>
+            </div>
+          </div>
+          <div class="fact-item rv d2">
+            <div class="fact-num">02</div>
+            <div class="fact-body">
+              <strong>ვაფლი — თბილისის ნომერ 1</strong>
+              <span>Egg Waffle, Chocolate Waffle ნაყინით და ხილით — ასობით სტუმარი ამბობს: "ყველაზე გემრიელი ვაფლი, რაც ოდესმე ვჭამე."</span>
+            </div>
+          </div>
+          <div class="fact-item rv d3">
+            <div class="fact-num">03</div>
+            <div class="fact-body">
+              <strong>გული და სიხარული</strong>
+              <span>კოტე აფხაზის ქუჩაზე, მეგობრური გარემო, სწრაფი სერვისი — ყოველი სტუმარი ოჯახივით გელოდება.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials" class="sec">
+  <div class="ct">
+    <div class="specials-header">
+      <div class="rv">
+        <span class="eyebrow">სპეციალობა</span>
+        <h2 class="h2" style="margin-bottom:0">ჩვენი<br /><em>ვარსკვლავები</em></h2>
+      </div>
+      <div class="price-tag-float rv">🌿 1–10 ₾-დან</div>
+    </div>
+    <div class="specials-grid rv">
+      <div class="spec-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Turkish Coffee" loading="lazy" />
+        <div class="spec-card-overlay"></div>
+        <div class="spec-card-price">5 ₾</div>
+        <div class="spec-card-body">
+          <div class="spec-card-tag">★ პოპულარული</div>
+          <div class="spec-card-name">Turkish Coffee</div>
+          <div class="spec-card-desc">ქვიშაზე მომზადებული, ტრადიციული</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80" alt="Waffle" loading="lazy" />
+        <div class="spec-card-overlay"></div>
+        <div class="spec-card-price">9 ₾</div>
+        <div class="spec-card-body">
+          <div class="spec-card-tag">🏆 #1 ვაფლი</div>
+          <div class="spec-card-name">Chocolate Waffle</div>
+          <div class="spec-card-desc">ხილი, ნაღები, ნაყინი</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=500&q=80" alt="Ice Cream Waffle" loading="lazy" />
+        <div class="spec-card-overlay"></div>
+        <div class="spec-card-price">8 ₾</div>
+        <div class="spec-card-body">
+          <div class="spec-card-tag">🍦 ფავორიტი</div>
+          <div class="spec-card-name">Waffle Ice Cream</div>
+          <div class="spec-card-desc">კაკლით, ხილით, ნაყინით</div>
+        </div>
+      </div>
+      <div class="spec-card spec-card-big">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=85" alt="Coffee specialty" loading="lazy" />
+        <div class="spec-card-overlay"></div>
+        <div class="spec-card-price">3–10 ₾</div>
+        <div class="spec-card-body">
+          <div class="spec-card-tag">☕ ყავის სელექცია</div>
+          <div class="spec-card-name">Specialty Coffee</div>
+          <div class="spec-card-desc">Cappuccino, Latte, Americano, Cortado — ყოველი ჭიქა სიყვარულით</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="ct">
+    <div class="menu-header-row">
+      <div class="rv">
+        <span class="eyebrow">მენიუ</span>
+        <h2 class="h2" style="margin-bottom:0">სრული<br /><em>მენიუ</em></h2>
+      </div>
+      <div class="rv" style="font-size:0.8rem;color:var(--brown);font-style:italic;max-width:240px;text-align:right">
+        ფასები ძალიან ხელმისაწვდომია — ძველ თბილისში ეს იშვიათობაა
+      </div>
+    </div>
+    <div class="menu-grid">
+      <div class="mi rv d1">
+        <div class="mi-ico">🏺</div>
+        <div class="mi-body">
+          <div class="mi-name">Coffee Turkish Style</div>
+          <div class="mi-sub">ქვიშაზე მომზადებული, ძლიერი, ტრადიციული</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">5 ₾</div>
+          <div class="mi-badge">★ პოპულარული</div>
+        </div>
+      </div>
+      <div class="mi rv d2">
+        <div class="mi-ico">🧇</div>
+        <div class="mi-body">
+          <div class="mi-name">Вафля с мороженым и фруктами</div>
+          <div class="mi-sub">ვაფლი ნაყინითა და ხილით</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">9 ₾</div>
+          <div class="mi-badge">★ პოპულარული</div>
+        </div>
+      </div>
+      <div class="mi rv d3">
+        <div class="mi-ico">💧</div>
+        <div class="mi-body">
+          <div class="mi-name">Americano</div>
+          <div class="mi-sub">ესპრესო, კლასიკური</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">4 ₾</div>
+        </div>
+      </div>
+      <div class="mi rv d4">
+        <div class="mi-ico">🍫</div>
+        <div class="mi-body">
+          <div class="mi-name">Chocolate Waffle with Fruits &amp; Cream</div>
+          <div class="mi-sub">შოკოლადის ვაფლი, ხილი, ნაღები</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">9 ₾</div>
+        </div>
+      </div>
+      <div class="mi rv d5">
+        <div class="mi-ico">🍦</div>
+        <div class="mi-body">
+          <div class="mi-name">Ice Cream</div>
+          <div class="mi-sub">სეზონური, სხვადასხვა გემო</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">3 ₾</div>
+        </div>
+      </div>
+      <div class="mi rv d6">
+        <div class="mi-ico">☕</div>
+        <div class="mi-body">
+          <div class="mi-name">Cappuccino</div>
+          <div class="mi-sub">ესპრესო + ქაფი + ორთქლიანი რძე</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">6 ₾</div>
+        </div>
+      </div>
+      <div class="mi rv d7">
+        <div class="mi-ico">🥛</div>
+        <div class="mi-body">
+          <div class="mi-name">Latte</div>
+          <div class="mi-sub">გლუვი, კრემისებური, საყვარელი</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">6 ₾</div>
+        </div>
+      </div>
+      <div class="mi rv d8">
+        <div class="mi-ico">🥚</div>
+        <div class="mi-body">
+          <div class="mi-name">Egg Waffle</div>
+          <div class="mi-sub">კვერცხის ვაფლი — განსხვავებული ტექსტურა</div>
+        </div>
+        <div class="mi-right">
+          <div class="mi-price">7 ₾</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="ct">
+    <div class="rev-top rv">
+      <div class="rev-score-block">
+        <span class="rev-big">4.8</span>
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-total">189 შეფასება</div>
+        <div class="rev-bar-row" id="bar-row">
+          <div class="rev-bar-item">
+            <div class="rev-bar-label">5</div>
+            <div class="rev-bar-track"><div class="rev-bar-fill" data-w="88"></div></div>
+          </div>
+          <div class="rev-bar-item">
+            <div class="rev-bar-label">4</div>
+            <div class="rev-bar-track"><div class="rev-bar-fill" data-w="8"></div></div>
+          </div>
+          <div class="rev-bar-item">
+            <div class="rev-bar-label">3</div>
+            <div class="rev-bar-track"><div class="rev-bar-fill" data-w="3"></div></div>
+          </div>
+          <div class="rev-bar-item">
+            <div class="rev-bar-label">2</div>
+            <div class="rev-bar-track"><div class="rev-bar-fill" data-w="1"></div></div>
+          </div>
+          <div class="rev-bar-item">
+            <div class="rev-bar-label">1</div>
+            <div class="rev-bar-track"><div class="rev-bar-fill" data-w="0"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">შეფასებები</span>
+        <h2 class="h2">სტუმრები<br /><em>ამბობენ</em></h2>
+        <p class="sub">189 ადამიანმა მისცა 4.8 — ეს ყველაზე მაღალი რეიტინგია ოლდ თბილისის ყავის კაფეებს შორის</p>
+      </div>
+    </div>
+    <div class="rev-cards">
+      <div class="rc rv d1">
+        <div class="rc-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="rc-av rc-av-1">S</div>
+            <div>
+              <div class="rc-name">Soghomon</div>
+              <div class="rc-meta">Local Guide · 382 reviews · 3 months ago</div>
+            </div>
+          </div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-text">"I can't get enough of this groovy little sidewalk cafe. What a great place to watch the world go by while sipping on strong flavorful coffee drinks. The friendly staff is knowledgeable about the neighborhood."</p>
+        <span class="rc-chip">სიდგრე</span>
+      </div>
+      <div class="rc rv d2">
+        <div class="rc-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="rc-av rc-av-2">R</div>
+            <div>
+              <div class="rc-name">RAJ SHAH</div>
+              <div class="rc-meta">Local Guide · 187 reviews · a year ago</div>
+            </div>
+          </div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-text">"I would definitely recommend and give huge shoutout to people to try the best waffle in Tbilisi. The owner is very friendly and makes food with great passion. There is a very wide range of coffee and other drinks available."</p>
+        <span class="rc-chip">ვაფლი</span>
+      </div>
+      <div class="rc rv d3">
+        <div class="rc-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="rc-av rc-av-3">W</div>
+            <div>
+              <div class="rc-name">Wali Rahman</div>
+              <div class="rc-meta">Local Guide · 51 reviews · a year ago</div>
+            </div>
+          </div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-text">"Great coffee shop and amazing Waffle Ice Cream! I tried nut Waffle Ice Cream with Fruits Cut and it was incredibly delicious. A must visit in Old Tbilisi!"</p>
+        <span class="rc-chip">ვაფლი ნაყინი</span>
+      </div>
+      <div class="rc rv d4">
+        <div class="rc-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="rc-av rc-av-4">ა</div>
+            <div>
+              <div class="rc-name">ანა ც.</div>
+              <div class="rc-meta">ადგილობრივი · 2 თვის წინ</div>
+            </div>
+          </div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-text">"ქვიშაზე მოხარშული ყავა — ჩემი ყავების სიაში ახლა ეს ნომერ პირველია. ვაფლი — ასევე. კოტე აფხაზიზე ყოველ ჯერზე ვდივარ."</p>
+        <span class="rc-chip">Turkish Coffee</span>
+      </div>
+      <div class="rc rv d5">
+        <div class="rc-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="rc-av rc-av-1">V</div>
+            <div>
+              <div class="rc-name">Visitor Review</div>
+              <div class="rc-meta">7 months ago</div>
+            </div>
+          </div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-text">"Good place for hot drinks on the road in old city. The girl working is very friendly — always smiling, helpful, and makes you feel welcome immediately."</p>
+        <span class="rc-chip">სერვისი</span>
+      </div>
+      <div class="rc rv d6">
+        <div class="rc-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="rc-av rc-av-2">გ</div>
+            <div>
+              <div class="rc-name">გიორგი კ.</div>
+              <div class="rc-meta">ადგილობრივი · 1 თვის წინ</div>
+            </div>
+          </div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-text">"ფასები — ძალიან ხელმისაწვდომი. ხარისხი — ძალიან მაღალი. ამ ორის კომბინაცია ოლდ თბილისში სასწაულია. ყოველდღე ვდივარ."</p>
+        <span class="rc-chip">ხარისხი / ფასი</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec">
+  <div class="ct">
+    <div class="rv" style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow" style="justify-content:center">გვეწვიე</span>
+      <h2 class="h2" style="text-align:center">კოტე <em>აფხაზი 10</em></h2>
+    </div>
+    <div class="visit-outer">
+      <div class="rvl">
+        <div class="info-card">
+          <div class="info-card-head">
+            <div class="info-card-head-title">Craft Coffee</div>
+            <div class="info-card-head-sub">კრაფტკოფე · ძველი თბილისი</div>
+          </div>
+          <div class="info-card-body">
+            <div class="ic-row">
+              <div class="ic-ico">📍</div>
+              <div>
+                <div class="ic-lbl">მისამართი</div>
+                <div class="ic-val">კოტე აფხაზის ქ. 10, თბილისი</div>
+              </div>
+            </div>
+            <div class="ic-row">
+              <div class="ic-ico">🕙</div>
+              <div>
+                <div class="ic-lbl">სამუშაო საათები</div>
+                <div class="ic-val"><span class="ic-open">● ახლა ღიაა</span> &nbsp;&mdash;&nbsp; 22:00-მდე</div>
+              </div>
+            </div>
+            <div class="ic-row">
+              <div class="ic-ico">💰</div>
+              <div>
+                <div class="ic-lbl">ფასები</div>
+                <div class="ic-val">1 – 10 ₾ ერთ ადამიანზე</div>
+              </div>
+            </div>
+            <div class="ic-row">
+              <div class="ic-ico">📸</div>
+              <div>
+                <div class="ic-lbl">Instagram</div>
+                <div class="ic-val"><a href="https://instagram.com" target="_blank" rel="noopener">instagram.com</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="service-tags">
+            <div class="s-tag">🥡 Takeaway</div>
+            <div class="s-tag">☕ Turkish Coffee</div>
+            <div class="s-tag">🧇 ვაფლი</div>
+            <div class="s-tag">🍦 ნაყინი</div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="map-card">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2979.1!2d44.8100!3d41.6860!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440!2s10+Kote+Afkhazi+St+Tbilisi!5e0!3m2!1ska!2sge!4v1"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Craft Coffee on Google Maps">
+          </iframe>
+          <div class="map-card-foot">
+            <div>
+              <div class="map-foot-name">Craft Coffee</div>
+              <div style="font-size:0.7rem;color:var(--brown)">კოტე აფხაზის ქ. 10</div>
+            </div>
+            <a href="https://maps.google.com/?q=Craft+Coffee+Kote+Afkhazi+10+Tbilisi" target="_blank" rel="noopener" class="map-foot-link">&#8599; Google Maps-ზე</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-left rv">
+      <h2 class="h2" style="color:var(--paper)">გვეწვიე<br /><em>დღეს</em></h2>
+      <p>ძველი თბილისი, კოტე აფხაზის ქ. 10. ყოველდღე 22:00-მდე. Takeaway ♥</p>
+    </div>
+    <div class="cta-right rv">
+      <a href="https://maps.google.com/?q=Craft+Coffee+Kote+Afkhazi+10+Tbilisi" target="_blank" rel="noopener" class="btn-ink"><span>📍 გზა გვიჩვენე</span></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-border">📸 Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Craft<span>Coffee</span></div>
+  <div class="f-copy">&copy; 2025 კრაფტკოფე · Built by <a href="https://codesmyth.dev">CodesMyth</a></div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cur = document.getElementById('cur');
+  const dot = document.getElementById('cur-dot');
+  let cx=0,cy=0;
+  document.addEventListener('mousemove', e => {
+    cx=e.clientX; cy=e.clientY;
+    dot.style.left=cx+'px'; dot.style.top=cy+'px';
+    cur.style.left=cx+'px'; cur.style.top=cy+'px';
+  });
+  document.querySelectorAll('a,button,.mi,.rc,.spec-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('hover'));
+  });
+
+  // Nav
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>50),{passive:true});
+
+  // Reveal
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:0.1});
+  document.querySelectorAll('.rv,.rvl,.rvr,.rvs').forEach(el=>io.observe(el));
+
+  // Rating bars animation
+  const barObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.rev-bar-fill').forEach(bar=>{
+          bar.style.width=bar.dataset.w+'%';
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  const barRow=document.getElementById('bar-row');
+  if(barRow) barObs.observe(barRow.closest('.rev-score-block'));
+</script>
+
+</body>
+</html>
